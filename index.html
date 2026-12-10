@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Запуск ClearBat...</title>
+</head>
+<body>
+    <p id="status">Запускаем приложение...</p>
+    <p><a id="manual-link" href="#">Нажмите сюда, если окно не открылось</a></p>
+
+    <script>
+        // Берем всё, что идет после "?to="
+        const rawQuery = window.location.search;
+        const targetUrl = rawQuery.startsWith('?to=')
+            ? decodeURIComponent(rawQuery.slice(4))
+            : null;
+
+        if (targetUrl && targetUrl.startsWith('clearbat:')) {
+            document.getElementById('manual-link').href = targetUrl;
+            window.location.href = targetUrl;
+        } else {
+            document.getElementById('status').textContent = 'Ошибка: не передана корректная ссылка clearbat.';
+        }
+    </script>
+</body>
+</html>
